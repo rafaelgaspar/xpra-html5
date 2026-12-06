@@ -2,19 +2,19 @@ Origin: rafaelgaspar
 Label: rafaelgaspar xpra-html5
 Suite: forky
 Codename: forky
-Date: Fri, 04 Dec 2026 04:19:16 UTC
+Date: Sun, 06 Dec 2026 04:20:20 UTC
 Architectures: amd64
 Components: main
 Description: rafaelgaspar/xpra-html5 integration debs for Debian forky
 MD5Sum:
- cbdd2d60d21c792a53ab4a055864722d 1100 main/binary-amd64/Packages
- e757f2e1350a0226247d1aa36631be4d 617 main/binary-amd64/Packages.gz
+ 95de1fc504b17b043456cdfafbe9618b 1100 main/binary-amd64/Packages
+ fdd000763eb14ff7a311ec3de0855034 617 main/binary-amd64/Packages.gz
  65a9f65df15b33b7fc3b0c41f227c97c 174 main/binary-amd64/Release
 SHA1:
- ee5a712f4f02feb364b31ccfb19a0a5c111ade67 1100 main/binary-amd64/Packages
- 19047bf172b09dce70ca4a5b52d57d440788dbc9 617 main/binary-amd64/Packages.gz
+ df8b5ce90ee94198d062661cea8883015beb6e3a 1100 main/binary-amd64/Packages
+ 293e61009c3556449eedb5edef978dd6455380ae 617 main/binary-amd64/Packages.gz
  3108c5a4ac3fbdfd009220f9ab0cfa979f3b1ab7 174 main/binary-amd64/Release
 SHA256:
- 9c05bf0d45e8029d35330abc04e2dbe17fafdd258e94cc80eaeb568c204cb131 1100 main/binary-amd64/Packages
- 081b478e8a9c2132e90da4e8d158b74d4834eaf17288c6e78d10cacea7806477 617 main/binary-amd64/Packages.gz
+ 6d642b9f0cc3072fe5f2e7e96e905a706fc75a824615964952202451dcabeec0 1100 main/binary-amd64/Packages
+ cb5905f7da86925593e6db2a1dd8e266f17e83efccf685bfd4a4452b423f8a50 617 main/binary-amd64/Packages.gz
  c0dfd886da3c1b5a8928fa590bbd06496518033e6ad7a70422c94346ed617d8d 174 main/binary-amd64/Release
