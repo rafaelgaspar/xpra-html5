@@ -1,5 +1,5 @@
 Package: xpra-html5
-Version: 22~778e43a.rafaelgaspar.12-r0-1
+Version: 22~c5a7e52.rafaelgaspar.13-r0-1
 Source: xpra-html5
 Maintainer: Antoine Martin <antoine@xpra.org>
 Standards-Version: 3.9.3
@@ -21,11 +21,11 @@ Recommends: gnome-backgrounds | mate-backgrounds
 Homepage: https://xpra.org/
 Priority: optional
 Section: net
-Filename: pool/main/x/xpra-html5/xpra-html5_22~778e43a.rafaelgaspar.12-r0-1_all.deb
-Size: 2035640
-SHA256: 19a7ac944d7ada09a50c549f6b41d5077bd8833512e12a1d79f41aae3a251afb
-SHA1: 73a1cc356e815b6583ab72326aaf0a508d962dca
-MD5sum: e2a336d3f97cf15900012dce1ac8b321
+Filename: pool/main/x/xpra-html5/xpra-html5_22~c5a7e52.rafaelgaspar.13-r0-1_all.deb
+Size: 2040932
+SHA256: d6d34bb135791c116ef4fcd21ff90e8bc4ddde614973de7d35a7a81ec8486f37
+SHA1: 9a1c6c3b072b93a2c22258e12e452feac2673df6
+MD5sum: 0f255d34fe9b315b87139a880f949624
 Description: html5 xpra client
  This package can be used by the xpra server to provide an integrated
  HTML5 client, directly accessible via the server's builtin http server.
