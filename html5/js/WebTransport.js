@@ -34,7 +34,6 @@ class XpraWebTransportProtocol {
   }
 
   async open(uri) {
-    const me = this;
     // (re-)init
     this.raw_packets = [];
     this.rQ = [];
@@ -43,9 +42,13 @@ class XpraWebTransportProtocol {
     this.webtransport = null;
     this.stream = null;
 
-    function handle(packet) {
-      me.packet_handler(packet);
-    }
+    let wt = null;
+    const handle = (packet) => {
+      // ignore the events from a connection that we have closed already:
+      if (this.webtransport === wt) {
+        this.packet_handler(packet);
+      }
+    };
 
     this.verify_connected_timer = setTimeout(
       () => handle(["error", "connection timed out", 0]),
@@ -55,7 +58,8 @@ class XpraWebTransportProtocol {
     // connect the socket
     try {
       console.log("opening WebTransport connection to " + Utilities.obfuscateURL(uri));
-      this.webtransport = new WebTransport(uri);
+      wt = new WebTransport(uri);
+      this.webtransport = wt;
     } catch (error) {
       handle(["error", `${error}`, 0]);
       return;
@@ -63,16 +67,20 @@ class XpraWebTransportProtocol {
 
     try {
       console.log("waiting for connection");
-      await this.webtransport.ready;
+      await wt.ready;
       this.cancel_connected_timer();
     } catch (e) {
       console.error("connection failed: " + e);
-      handle(["error", e.toString()]);
       this.cancel_connected_timer();
+      handle(["error", e.toString(), 0]);
+      return;
+    }
+    if (this.webtransport !== wt) {
+      // closed whilst connecting
       return;
     }
 
-    this.webtransport.closed.then(() => {
+    wt.closed.then(() => {
         handle(["close", "transport closed"])
       })
       .catch((e) => {
@@ -81,7 +89,16 @@ class XpraWebTransportProtocol {
       });
 
     console.log("creating stream");
-    this.stream = await this.webtransport.createBidirectionalStream();
+    try {
+      this.stream = await wt.createBidirectionalStream();
+    } catch (e) {
+      console.error("cannot create a stream: " + e);
+      handle(["close", "cannot create a stream", e.toString()]);
+      return;
+    }
+    if (this.webtransport !== wt) {
+      return;
+    }
     console.log("starting read loop with stream=" + this.stream);
     this.read_loop().then(() => {
         console.log("read loop ended, closing");
@@ -113,25 +130,24 @@ class XpraWebTransportProtocol {
   }
 
   protocol_error(message) {
-    this.packet_handler(["error", message]);
     console.error("protocol error: " + message);
+    //make sure we stop processing packets and events:
     this.close();
+    //and just tell the client to close (it may still try to re-connect):
+    this.packet_handler(["close", message]);
   }
 
   close() {
     this.cancel_connected_timer();
     const wt = this.webtransport;
-    if (wt) {
-      wt.closed.then(() => {
-          console.log("closed WebTransport connection");
-          handle(["close", "WebTransport closed"])
-        })
-        .catch((e) => {
-          console.log("error closing WebTransport connection: " + e);
-          handle(["close", "error closing WebTransport connection", e.toString()])
-        });
-    }
     this.webtransport = null;
+    if (wt) {
+      wt.close();
+    }
+  }
+
+  terminate() {
+    // there is no worker to terminate
   }
 
   process_receive_queue() {

@@ -224,6 +224,10 @@ class XpraProtocol {
     }
   }
 
+  terminate() {
+    // there is no worker to terminate, see `XpraProtocolWorkerHost`
+  }
+
   protocol_error(message) {
     this.error("protocol error:", message);
     //make sure we stop processing packets and events:
