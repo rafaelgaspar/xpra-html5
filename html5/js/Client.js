@@ -1500,6 +1500,7 @@ class XpraClient {
 
   _get_display_caps() {
     return {
+      "show-desktop": true,
       "refresh-rate": this.vrefresh,
       "desktop_size": [this.desktop_width, this.desktop_height],
       "dpi": {"x": this._get_DPI(), "y": this._get_DPI()},
@@ -3725,13 +3726,27 @@ class XpraClient {
         if (!win.tray && !win.override_redirect && !win.minimized) {
           this.desktop_hidden_windows.add(win.wid);
           win.set_minimized(true);
+          // the window is hidden, but it is not iconified:
+          this.send([PACKET_TYPES.window_unmap, win.wid, false]);
         }
+      }
+      if (this.id_to_window[this.focused_wid]?.minimized) {
+        this.auto_focus();
       }
     } else if (this.desktop_hidden_windows) {
       for (const wid of this.desktop_hidden_windows) {
-        this.id_to_window[wid]?.set_minimized(false);
+        const win = this.id_to_window[wid];
+        // it may have been closed or restored already:
+        if (win?.minimized) {
+          win.set_minimized(false);
+          const geom = win.get_internal_geometry();
+          this.send([PACKET_TYPES.window_map, wid, geom.x, geom.y, geom.w, geom.h, win.client_properties]);
+        }
       }
       this.desktop_hidden_windows.clear();
+      if (!this.focused_wid) {
+        this.auto_focus();
+      }
     }
   }
 

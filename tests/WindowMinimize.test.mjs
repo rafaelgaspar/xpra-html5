@@ -98,3 +98,48 @@ test("only regular windows are unmapped", () => {
     assert.equal(client.id_to_window[1].minimized, true);
   }
 });
+
+test("the server is told which windows are hidden to show the desktop", () => {
+  const client = fake_client();
+  const window1 = client.id_to_window[1];
+  const add_window = (wid, attributes) => {
+    client.id_to_window[wid] = Object.assign(Object.create(context.XpraWindow.prototype), window1, {
+      wid,
+      ...attributes,
+    });
+  };
+  add_window(2, {});
+  add_window(3, {
+    minimized: true
+  });
+  add_window(4, {
+    override_redirect: true
+  });
+  client.focused_wid = 2;
+  let focus = 0;
+  client.auto_focus = () => {
+    focus++;
+    client.focused_wid = 0;
+  };
+  const show_desktop = (show) => {
+    client.sent = [];
+    client._process_show_desktop(["display-show-desktop", show]);
+    return client.sent;
+  };
+  const unmapped = [
+    ["window-unmap", 1, false],
+    ["window-unmap", 2, false],
+  ];
+  assert.deepEqual(show_desktop(true), unmapped);
+  assert.equal(focus, 1);
+  // already hidden:
+  assert.deepEqual(show_desktop(true), []);
+  // the user restores a window:
+  client.id_to_window[2].toggle_minimized();
+  assert.deepEqual(show_desktop(false), [
+    ["window-map", 1, 10, 20, 300, 200, {}]
+  ]);
+  assert.equal(client.id_to_window[3].minimized, true);
+  assert.equal(focus, 2);
+  assert.deepEqual(show_desktop(false), []);
+});
