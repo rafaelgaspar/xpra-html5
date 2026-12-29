@@ -3532,6 +3532,11 @@ class XpraClient {
     const metadata = packet[2];
     const win = this.id_to_window[wid];
     if (win) {
+      if ("iconic" in metadata && Boolean(metadata["iconic"]) !== win.minimized && !win.override_redirect && !win.tray) {
+        // the server needs to know which windows are shown,
+        // even when it is the application that minimized or restored this one:
+        win.toggle_minimized();
+      }
       win.update_metadata(metadata);
     }
   }
