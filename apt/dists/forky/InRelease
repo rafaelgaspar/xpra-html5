@@ -5,35 +5,35 @@ Origin: rafaelgaspar
 Label: rafaelgaspar xpra-html5
 Suite: forky
 Codename: forky
-Date: Mon, 28 Dec 2026 12:55:12 UTC
+Date: Tue, 29 Dec 2026 04:30:20 UTC
 Architectures: amd64
 Components: main
 Description: rafaelgaspar/xpra-html5 integration debs for Debian forky
 MD5Sum:
- 9569ea9097b6e2f102d6ea6622125e0e 1100 main/binary-amd64/Packages
- d5819f75479586b3df02470007d65532 618 main/binary-amd64/Packages.gz
+ db4fb826ccc6a7614a123c2c39b118ac 1100 main/binary-amd64/Packages
+ 5d42741629de32825825b31999e547de 614 main/binary-amd64/Packages.gz
  65a9f65df15b33b7fc3b0c41f227c97c 174 main/binary-amd64/Release
 SHA1:
- e870cbf856ffae92ebecf0fb7be314b6fa0366c7 1100 main/binary-amd64/Packages
- 6b2efccd20bd7e544b5bb382dc1b0dddd0871ec1 618 main/binary-amd64/Packages.gz
+ 401ca3b6e0000116b9f540eca480985e4c0cb5f2 1100 main/binary-amd64/Packages
+ 227a9fee94ca282980ef2f3bc71d9dba7387132e 614 main/binary-amd64/Packages.gz
  3108c5a4ac3fbdfd009220f9ab0cfa979f3b1ab7 174 main/binary-amd64/Release
 SHA256:
- ed284dc54251e25282136248f1a43ebf06cb4303d11621d982c5597c9bb94da0 1100 main/binary-amd64/Packages
- fcccf42db699489d7ca1d68b70a0f3e330d079eb87bb43c3d4d30bd94368d7c3 618 main/binary-amd64/Packages.gz
+ c0d9ae45f880b709ea1709afcbd6333d5b021529041bae4a71bd51398bc00c0c 1100 main/binary-amd64/Packages
+ 97a248e58ced003f925cd06cb895ade913c1c0f8d992fc1a7c184dd634fb2b81 614 main/binary-amd64/Packages.gz
  c0dfd886da3c1b5a8928fa590bbd06496518033e6ad7a70422c94346ed617d8d 174 main/binary-amd64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEpIVMfWt8PyvwAoPQTKK4ahJ/e4IFAmsyXDAACgkQTKK4ahJ/
-e4Injg//d++7ILed7y6OKjh0HiQhMAiFWwwBHBJBPvcpogLzK3HiGynnITh1eBM0
-lmc9o8IW/9FuOzW4skAvkEBIc4AzG4jBkGsrsArvN2VjU2kueDWOYGd1l5pQq3lu
-AwQWm+pAhdXWw8EI562XrTIF9WxzUXrMj9ah1xRBY7Szp6Smc1SXyM32BJMwQcM5
-n7le/+u55TUXKFV70quDbFdyDHLEMDEV4DYR7AL/lUTVPwB0zbJ59qGh8kZp7rPc
-DL6JYxb83sWDNRHlRXxXocd4ewHW1TtAE5KsAEj++mvJCiRo3ZwWjboovUHznyHY
-uL0dGyltxaW8qyTrPESO+IhGTAkDjDUB4Bzs1TfdeLB2sJU2WBGM/IC6/foqyNbk
-F2ZYCUhvQ2iFagMJGqvSWTMhrZR0UOwccm+RpJ77Qmy4rQZcyBCCQFiu+TcO5x7a
-Gvl8/urCNWBJKCPvFkq5B3UAKBWnjNDfO8fplCN3qZqj72/KvSCrpXjRuURC01QE
-M5foG2LqmU8KiTPZVd68w4v5220B3CW9j7OnZzrP6RslHcjUZRo6E1ZruMiPAN9L
-rweUDWdxGhw5cH42omAXmCJwJl/q0NKmyvAYLb4+CcdZbfmNgiO8irVCcgn+Cf8y
-1raxG8lnt0ckZQnvcbqTgzfMDL6wjLYooNkAlPS4T8GNLCxhNBo=
-=CUqJ
+iQIzBAEBCgAdFiEEpIVMfWt8PyvwAoPQTKK4ahJ/e4IFAmszN1wACgkQTKK4ahJ/
+e4KzxhAAgsr8yNqIfG5Tkic7HZK7shA3GPfMW1k0Q0PmtAoZTxYWVPFZx+qRH8oE
+oIwKpd8XQXmWzfqquzXjqivxXKuCVWg0HJmN8rjRQwGWz8Q4wSE6EeqWKD3gcy+s
+63QWwni1UGE33lx0hQIoZWDN+8ZMdSrQUwLaSdfsZnBjB35niQstBqrpmzgIJWnX
+/1OJvUIfiPW/soMxAkY1JilR9P6ib2QeqZnaAAx8LfEMbJnwGKlbDGGMohr2uPsL
+qb+Tfdf0NPqtCJI7cdYW6wR/YH1OP8wOJsDgiy4fiH98j4H1+rvt37VShUWK9gY1
+0U0ocqwDu7sYH1aYLs4vYUhSsK53+Oq5zKH7Uds3u2iQ1L3/5Zd2Yidg0ott2wEa
+KrQUzA1p4XgcAT5SzTgHs7VLE9v1T57sNiuSpZxp7mMhOBeal4ToSC0VJ4/zvbWT
+me2QvDj0Dwsf7AHsmZV/l8s/5F4+sveW7GFvJEMKD0YhvkykPNBAAhL00B4kMDuz
+y8aWapLtikA/0NG7i5tBXN1NMxewYENDTgH0vCFENipHF4Y7o0UcZKeFTuNIakXC
+RcDbMO/oeBzu+t5tdTUkUrCAuD/Da38Mr7D/EHzu0gjt9eDx3Nc7XDVr+gzXcCE8
+rE01JjjNVFn+OKMWf68pvsZ2GKG8f7AtdgQdq8fnGXQoFxuoRQM=
+=33MS
 -----END PGP SIGNATURE-----
