@@ -26,6 +26,12 @@ class XpraWebTransportProtocol {
     this.process_interval = 0; //milliseconds
   }
 
+  _dispatch(packet) {
+    if (this.packet_handler) {
+      this.packet_handler(packet);
+    }
+  }
+
   cancel_connected_timer() {
     if (this.verify_connected_timer) {
       clearTimeout(this.verify_connected_timer);
@@ -46,7 +52,7 @@ class XpraWebTransportProtocol {
     const handle = (packet) => {
       // ignore the events from a connection that we have closed already:
       if (this.webtransport === wt) {
-        this.packet_handler(packet);
+        this._dispatch(packet);
       }
     };
 
@@ -61,7 +67,7 @@ class XpraWebTransportProtocol {
       wt = new WebTransport(uri);
       this.webtransport = wt;
     } catch (error) {
-      handle(["error", `${error}`, 0]);
+      this._fail_open(error);
       return;
     }
 
@@ -113,41 +119,72 @@ class XpraWebTransportProtocol {
     console.log("async open end");
   }
 
+  _fail_open(error) {
+    this.cancel_connected_timer();
+    const message = error?.toString?.() ?? String(error);
+    this._dispatch(["error", message, 0]);
+    this._dispatch(["close", "connection failed", message]);
+    this.close(false);
+  }
+
   async read_loop() {
     const reader = this.stream.readable.getReader();
-    const me = this;
-    while (true) {
-      const {
-        value,
-        done
-      } = await reader.read();
-      if (done) {
-        break;
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) {
+          break;
+        }
+        this.rQ.push(value);
+        setTimeout(() => this.process_receive_queue(), this.process_interval);
       }
-      this.rQ.push(value);
-      setTimeout(() => me.process_receive_queue(), this.process_interval);
+    } finally {
+      reader.releaseLock();
     }
   }
 
   protocol_error(message) {
     console.error("protocol error: " + message);
-    //make sure we stop processing packets and events:
+    const handler = this.packet_handler;
     this.close();
-    //and just tell the client to close (it may still try to re-connect):
-    this.packet_handler(["close", message]);
+    if (handler) {
+      handler(["close", message]);
+    }
   }
 
-  close() {
+  close(notify = true) {
     this.cancel_connected_timer();
     const wt = this.webtransport;
+    const writer = this.writer;
+    this.writer = null;
+    this.stream = null;
     this.webtransport = null;
     if (wt) {
-      wt.close();
+      // Drop the handler before wt.close() so closed/read-loop don't look
+      // like a remote disconnect. Identity check in open() is the other half.
+      this.packet_handler = null;
+      if (writer && typeof writer.close === "function") {
+        // Safari's writer.close() may return undefined, not a Promise.
+        writer.close()?.catch?.((e) => {
+          console.log("error closing WebTransport writer: " + e);
+        });
+      }
+      // Safari's WebTransport.close() returns undefined, so .catch throws.
+      try {
+        wt.close()?.catch?.((e) => {
+          console.log("error closing WebTransport connection: " + e);
+        });
+      } catch (e) {
+        console.log("error closing WebTransport connection: " + e);
+      }
+    }
+    if (!notify) {
+      return;
     }
   }
 
   terminate() {
-    // there is no worker to terminate
+    this.close(false);
   }
 
   process_receive_queue() {
@@ -343,8 +380,11 @@ class XpraWebTransportProtocol {
         packet_data[7 - index] = (payload_size >> (8 * index)) & 0xff;
       }
       packet_data.set(bdata, 8);
-      if (this.stream) {
-        this.writer.write(new Uint8Array(packet_data).buffer);
+      if (this.writer) {
+        this.writer.write(packet_data).catch((e) => {
+          console.error("WebTransport send failed: " + e);
+          this._dispatch(["close", "send failed", e.toString()]);
+        });
       }
     }
   }
